@@ -1,396 +1,185 @@
 # 📝 Task List — Pembagian Kerja Tim StokWarung
 
 > **Jumlah Anggota**: 3 orang  
-> **Durasi MVP**: 4 Minggu  
 > **Referensi**: [PRD_StokWarung.md](./PRD_StokWarung.md)
 
 ---
 
-## 👥 Pembagian Anggota & Tanggung Jawab
+## 👥 Pembagian Anggota
 
-| Anggota | Peran | Modul Tanggung Jawab |
+| Anggota | Peran | Modul |
 |---|---|---|
-| **Anggota 1** | Foundation & Auth Lead | Setup Project, Autentikasi, Dashboard, Pengaturan |
-| **Anggota 2** | Inventory Lead | Manajemen Barang, Barcode Scanner, Reminder & Notifikasi |
-| **Anggota 3** | Transaction Lead | Transaksi POS, Buku Utang, Laporan & Export PDF |
+| **Anggota 1** | Foundation & Auth | Setup Project, Auth, Dashboard, Pengaturan |
+| **Anggota 2** | Inventory | Manajemen Barang, Barcode, Reminder |
+| **Anggota 3** | Transaction | Transaksi POS, Buku Utang, Laporan |
 
 ---
 
-## 📊 Diagram Pembagian Modul
+## 🏗️ Anggota 1 — Foundation, Auth, Dashboard, Pengaturan
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      STOKWARUNG APP                         │
-├───────────────────┬───────────────────┬─────────────────────┤
-│    ANGGOTA 1      │    ANGGOTA 2      │     ANGGOTA 3       │
-│   🏗️ Foundation   │   📦 Inventory    │    🛒 Transaction   │
-├───────────────────┼───────────────────┼─────────────────────┤
-│ • Project Setup   │ • CRUD Barang     │ • POS / Kasir       │
-│ • Theme & Design  │ • Scan Barcode    │ • Keranjang Belanja │
-│ • Routing         │ • Kategori Barang │ • Pembayaran        │
-│ • Auth (Login/    │ • Update Stok     │ • Buku Utang        │
-│   Register)       │ • Reminder Stok   │ • Data Pelanggan    │
-│ • Role Management │ • Reminder Exp    │ • Laporan Harian    │
-│ • Dashboard Owner │ • Notifikasi      │ • Laporan Mingguan  │
-│ • Dashboard Kasir │ • Alert Page      │ • Grafik & Chart    │
-│ • Pengaturan Toko │                   │ • Export PDF        │
-│ • Manajemen Kasir │                   │                     │
-└───────────────────┴───────────────────┴─────────────────────┘
-```
+### Setup Project & Design System
+- [ ] Buat folder structure sesuai PRD (`features/`, `core/`, `app/`)
+- [ ] Setup `pubspec.yaml` dengan semua dependencies
+- [ ] Buat `theme.dart` — warna, typography, spacing, color palette
+- [ ] Buat shared widgets: `AppButton`, `AppTextField`, `AppCard`
+- [ ] Setup Google Fonts
 
----
+### Routing & Navigasi
+- [ ] Setup `go_router` dengan semua routes
+- [ ] Route guard berdasarkan role (Owner/Kasir)
+- [ ] Bottom Navigation Bar (Owner: 4 tab, Kasir: 3 tab)
 
-## 📅 MINGGU 1 — Setup & Foundation
+### Firebase Setup
+- [ ] Buat Firebase project di console
+- [ ] Integrasi `firebase_core`, `firebase_auth`, `cloud_firestore`
+- [ ] Setup Firestore security rules
 
-### Anggota 1 — Project Setup, Theme, Auth
+### Autentikasi (AUTH-01 s/d AUTH-06)
+- [ ] Halaman Login (email & password)
+- [ ] Halaman Register Owner (nama toko, email, password)
+- [ ] Lupa Password (reset via email)
+- [ ] Auth service (login, register, logout, cek session)
+- [ ] Splash screen + cek auth state
+- [ ] Role-based redirect setelah login
+- [ ] Form tambah akun Kasir (AUTH-03)
 
-- [ ] **Setup project Flutter & struktur folder**
-  - [ ] Buat folder structure sesuai PRD (features/, core/, app/)
-  - [ ] Setup `pubspec.yaml` dengan semua dependencies
-  - [ ] Jalankan `flutter pub get`
-- [ ] **Design System & Theme**
-  - [ ] Buat `app/theme.dart` — warna, typography, spacing
-  - [ ] Buat color palette (primary, secondary, error, success, warning)
-  - [ ] Buat shared widgets: `AppButton`, `AppTextField`, `AppCard`
-  - [ ] Setup Google Fonts
-- [ ] **Routing / Navigasi**
-  - [ ] Setup `go_router` dengan semua routes
-  - [ ] Buat route guard berdasarkan role (Owner/Kasir)
-  - [ ] Buat Bottom Navigation Bar (Owner: 4 tab, Kasir: 3 tab)
-- [ ] **Firebase Setup**
-  - [ ] Setup Firebase project (console)
-  - [ ] Integrasi `firebase_core` ke Flutter
-  - [ ] Setup Firestore database & security rules
-  - [ ] Setup Firebase Auth
-- [ ] **Autentikasi — AUTH-01 s/d AUTH-06**
-  - [ ] Halaman Login (email & password)
-  - [ ] Halaman Register Owner (nama toko, email, password)
-  - [ ] Fitur Lupa Password
-  - [ ] Auth service (login, register, logout, cek session)
-  - [ ] Role-based redirect setelah login
-  - [ ] Splash screen + cek auth state
+### Dashboard
+- [ ] **Dashboard Owner** — 4 card (Laba Hari Ini, Total Barang, Transaksi Hari Ini, Total Piutang) + section alert barang
+- [ ] **Dashboard Kasir** — Tombol "Mulai Transaksi", info transaksi hari ini, quick access
+- [ ] Pull-to-refresh
 
-### Anggota 2 — Data Model & Barang Foundation
+### Pengaturan (SET-01 s/d SET-05)
+- [ ] Profil toko (nama, alamat, no HP)
+- [ ] Manajemen kasir (daftar, nonaktifkan, hapus)
+- [ ] Ubah password
+- [ ] Set stok minimum default
+- [ ] Pengaturan reminder
 
-- [ ] **Data Models**
-  - [ ] Buat model `Barang` (entity + model + fromJson/toJson)
-  - [ ] Buat model `Kategori`
-  - [ ] Buat repository interface `BarangRepository`
-- [ ] **Firestore Collections Setup**
-  - [ ] Desain struktur koleksi: `toko/{tokoId}/barang`
-  - [ ] Desain struktur koleksi: `toko/{tokoId}/kategori`
-  - [ ] Buat seed data untuk testing
-- [ ] **Barcode Scanner Service**
-  - [ ] Setup `mobile_scanner` package
-  - [ ] Buat `BarcodeService` wrapper
-  - [ ] Buat widget `BarcodeScannerView` reusable
-  - [ ] Handle permissions kamera
-
-### Anggota 3 — Data Model Transaksi & Utang
-
-- [ ] **Data Models**
-  - [ ] Buat model `Transaksi` + `TransaksiItem`
-  - [ ] Buat model `Pelanggan`
-  - [ ] Buat model `Utang`
-  - [ ] Buat repository interfaces
-- [ ] **Firestore Collections Setup**
-  - [ ] Desain struktur koleksi: `toko/{tokoId}/transaksi`
-  - [ ] Desain struktur koleksi: `toko/{tokoId}/pelanggan`
-  - [ ] Desain struktur koleksi: `toko/{tokoId}/utang`
-- [ ] **Utility Functions**
-  - [ ] Format currency Rupiah (`Rp 1.000.000`)
-  - [ ] Format tanggal Indonesia (`Kamis, 5 Juni 2026`)
-  - [ ] Kalkulasi margin, laba, kembalian
+### Polish
+- [ ] Loading states, error handling, snackbar
+- [ ] Animasi transisi antar halaman
+- [ ] Empty states untuk semua list
+- [ ] Test flow Owner & Kasir + permission guard
 
 ---
 
-## 📅 MINGGU 2 — Core Features (Barang & Transaksi)
+## 📦 Anggota 2 — Manajemen Barang, Barcode, Reminder
 
-### Anggota 1 — Dashboard
+### Data Model & Repository
+- [ ] Model `Barang` (entity + fromJson/toJson)
+- [ ] Model `Kategori`
+- [ ] Repository `BarangRepository` + Firestore datasource
+- [ ] Struktur koleksi: `toko/{tokoId}/barang`, `toko/{tokoId}/kategori`
 
-- [ ] **Dashboard Owner**
-  - [ ] Card: Laba Hari Ini
-  - [ ] Card: Total Barang
-  - [ ] Card: Transaksi Hari Ini
-  - [ ] Card: Total Piutang
-  - [ ] Section: Alert barang perlu perhatian (stok rendah & kedaluwarsa)
-  - [ ] Pull-to-refresh
-- [ ] **Dashboard Kasir**
-  - [ ] Tombol besar "Mulai Transaksi"
-  - [ ] Info transaksi hari ini
-  - [ ] Quick access: Cari Barang, Buku Utang
-- [ ] **Tambah Kasir — AUTH-03**
-  - [ ] Halaman form tambah kasir (username, password)
-  - [ ] Simpan kasir ke Firestore dengan role `kasir`
-  - [ ] Daftar kasir di halaman pengaturan
+### Barcode Scanner
+- [ ] Setup `mobile_scanner` package
+- [ ] Buat `BarcodeService` wrapper
+- [ ] Widget `BarcodeScannerView` reusable
+- [ ] Handle permissions kamera
 
-### Anggota 2 — Manajemen Barang (CRUD)
+### CRUD Barang (STK-01 s/d STK-09)
+- [ ] **Daftar Barang** — list + search + filter kategori + sorting
+- [ ] **Tambah Barang** — form lengkap (nama, barcode scan/manual, kategori, satuan, harga beli, harga jual, auto margin, stok awal, stok minimum, tanggal kedaluwarsa) + validasi
+- [ ] **Edit Barang** — pre-fill form + update Firestore
+- [ ] **Hapus Barang** — konfirmasi dialog
+- [ ] **Detail Barang** — semua info + margin (Rp & %) + tombol edit/hapus (Owner only)
+- [ ] **Update Stok** — dialog tambah/kurangi stok (restock)
+- [ ] **Kategori Barang** — CRUD kategori + default (Makanan, Minuman, Sembako, Rokok, Lainnya)
 
-- [ ] **Daftar Barang — STK-05**
-  - [ ] Halaman list barang dengan search bar
-  - [ ] Filter berdasarkan kategori
-  - [ ] Sorting (nama, stok, harga)
-  - [ ] Empty state jika belum ada barang
-- [ ] **Tambah Barang — STK-01**
-  - [ ] Form: nama, barcode (manual / scan), kategori, satuan
-  - [ ] Form: harga beli, harga jual (auto-hitung margin)
-  - [ ] Form: stok awal, stok minimum
-  - [ ] Form: tanggal kedaluwarsa (date picker, opsional)
-  - [ ] Validasi input
-  - [ ] Simpan ke Firestore
-- [ ] **Edit Barang — STK-03**
-  - [ ] Pre-fill form dengan data existing
-  - [ ] Update ke Firestore
-- [ ] **Hapus Barang — STK-04**
-  - [ ] Konfirmasi dialog sebelum hapus
-  - [ ] Soft delete / hard delete
-- [ ] **Detail Barang — STK-06**
-  - [ ] Tampilkan semua info barang
-  - [ ] Tampilkan margin (Rp & %)
-  - [ ] Tombol edit & hapus (hanya Owner)
-- [ ] **Update Stok — STK-07**
-  - [ ] Dialog tambah/kurangi stok (restock)
-  - [ ] Catat riwayat perubahan stok
-- [ ] **Kategori Barang — STK-09**
-  - [ ] CRUD kategori
-  - [ ] Default kategori: Makanan, Minuman, Sembako, Rokok, Lainnya
+### Reminder & Notifikasi (REM-01 s/d REM-04)
+- [ ] Query barang stok ≤ minimum → alert stok rendah
+- [ ] Query barang kedaluwarsa ≤ 7 hari → klasifikasi 🟢🟡🔴
+- [ ] Badge count di ikon notifikasi
+- [ ] **Halaman Alert** — tab Stok Rendah & Kedaluwarsa + quick action
+- [ ] Setup `flutter_local_notifications` + schedule daily check
 
-### Anggota 3 — Transaksi Penjualan (POS)
-
-- [ ] **Halaman POS / Kasir — TRX-01**
-  - [ ] Layout kasir: search bar + list barang + keranjang
-  - [ ] Tambah item ke keranjang via search — TRX-02
-  - [ ] Tambah item ke keranjang via scan barcode — TRX-02
-- [ ] **Keranjang Belanja**
-  - [ ] List item di keranjang
-  - [ ] Atur jumlah (+ / −) — TRX-03
-  - [ ] Hapus item dari keranjang — TRX-04
-  - [ ] Total otomatis — TRX-05
-- [ ] **Pembayaran — TRX-06, TRX-07**
-  - [ ] Halaman pembayaran
-  - [ ] Pilih metode: Tunai / Utang
-  - [ ] Input jumlah bayar (tunai) → hitung kembalian
-  - [ ] Pilih pelanggan (utang) → catat piutang
-- [ ] **Simpan Transaksi — TRX-08**
-  - [ ] Simpan ke Firestore
-  - [ ] Otomatis kurangi stok barang
-  - [ ] Tampilkan struk/ringkasan transaksi
-  - [ ] Reset keranjang setelah selesai
+### Polish
+- [ ] Optimasi pencarian (debounce)
+- [ ] Handle edge cases (barang tanpa exp, stok 0)
+- [ ] Test CRUD + barcode + reminder
 
 ---
 
-## 📅 MINGGU 3 — Utang, Reminder & Laporan
+## 🛒 Anggota 3 — Transaksi POS, Buku Utang, Laporan
 
-### Anggota 1 — Pengaturan & Polish Auth
+### Data Model & Repository
+- [ ] Model `Transaksi` + `TransaksiItem`
+- [ ] Model `Pelanggan` + `Utang`
+- [ ] Repository interfaces + Firestore datasource
+- [ ] Utility: format Rupiah, format tanggal Indonesia, kalkulasi margin/laba/kembalian
 
-- [ ] **Halaman Pengaturan — SET-01 s/d SET-05**
-  - [ ] Profil toko (nama, alamat, no HP)
-  - [ ] Manajemen kasir (daftar, nonaktifkan, hapus)
-  - [ ] Ubah password
-  - [ ] Set stok minimum default
-  - [ ] Pengaturan reminder (H-7, H-3, H-1)
-- [ ] **Polish & Integrasi**
-  - [ ] Pastikan role guard bekerja di semua halaman
-  - [ ] Kasir tidak bisa akses halaman terlarang
-  - [ ] Loading states & error handling di Auth
-  - [ ] Session management (auto logout)
-- [ ] **Offline Support (Dasar)**
-  - [ ] Setup Hive untuk local caching
-  - [ ] Cache data barang untuk offline access
-  - [ ] Sync strategy saat kembali online
+### Transaksi POS (TRX-01 s/d TRX-10)
+- [ ] **Halaman POS** — search bar + scan barcode + keranjang
+- [ ] **Keranjang** — list item, atur jumlah (+/−), hapus item, total otomatis
+- [ ] **Pembayaran** — pilih metode (Tunai/Utang), input jumlah bayar + kembalian, pilih pelanggan jika utang
+- [ ] **Simpan Transaksi** — simpan ke Firestore, kurangi stok otomatis, tampilkan ringkasan, reset keranjang
+- [ ] **Riwayat Transaksi** — daftar hari ini + filter tanggal + detail (Owner only)
 
-### Anggota 2 — Reminder & Notifikasi
+### Buku Utang Pelanggan (UTG-01 s/d UTG-07)
+- [ ] **Tambah Pelanggan** — form nama + no HP
+- [ ] **Daftar Pelanggan** — list + total utang + search + sorting
+- [ ] **Detail Utang** — riwayat utang & bayar per pelanggan (timeline)
+- [ ] **Bayar Utang** — form jumlah + keterangan, bayar sebagian/lunas
+- [ ] Total piutang keseluruhan (Owner only)
 
-- [ ] **Reminder Stok Hampir Habis — REM-01**
-  - [ ] Query barang dengan stok ≤ stok minimum
-  - [ ] Tampilkan badge count di ikon notifikasi
-  - [ ] Card alert di dashboard Owner
-- [ ] **Reminder Kedaluwarsa — REM-02**
-  - [ ] Query barang dengan kedaluwarsa ≤ 7 hari
-  - [ ] Klasifikasi: 🟢 7 hari, 🟡 3 hari, 🔴 1 hari / lewat
-  - [ ] Push notification (local notification)
-- [ ] **Halaman Alert — REM-03, REM-04**
-  - [ ] Daftar semua barang yang perlu perhatian
-  - [ ] Tab: Stok Rendah | Kedaluwarsa
-  - [ ] Quick action: langsung ke restock / detail barang
-- [ ] **Local Notification Service**
-  - [ ] Setup `flutter_local_notifications`
-  - [ ] Schedule daily check untuk stok & kedaluwarsa
-  - [ ] Notification channel & permission handling
+### Laporan (LAP-01 s/d LAP-07)
+- [ ] **Laba Harian** — total penjualan, modal, laba bersih, jumlah transaksi, breakdown tunai/utang
+- [ ] **Penjualan Harian** — daftar transaksi per hari + date picker
+- [ ] **Laporan Mingguan** — grafik tren 7 hari (`fl_chart`)
+- [ ] **Laporan Bulanan** — ringkasan per bulan
+- [ ] **Barang Terlaris** — ranking top 10
+- [ ] **Barang Margin Tertinggi** — ranking top 10
+- [ ] **Export PDF** — generate & share laporan (`pdf` + `printing` package)
 
-### Anggota 3 — Buku Utang Pelanggan
-
-- [ ] **Tambah Pelanggan — UTG-01**
-  - [ ] Form: nama, nomor HP (opsional)
-  - [ ] Simpan ke Firestore
-- [ ] **Daftar Pelanggan — UTG-04**
-  - [ ] List pelanggan dengan total utang masing-masing
-  - [ ] Search pelanggan
-  - [ ] Sorting: nama / total utang
-- [ ] **Detail Utang Pelanggan — UTG-05**
-  - [ ] Riwayat utang & pembayaran per pelanggan
-  - [ ] Total utang saat ini
-  - [ ] Timeline: tanggal, jumlah, keterangan
-- [ ] **Bayar Utang — UTG-03**
-  - [ ] Form: jumlah bayar, keterangan
-  - [ ] Bayar sebagian / lunas
-  - [ ] Update sisa utang
-- [ ] **Riwayat Transaksi — TRX-09, TRX-10**
-  - [ ] Daftar transaksi hari ini (semua user)
-  - [ ] Filter berdasarkan tanggal
-  - [ ] Detail transaksi (Owner only)
-
----
-
-## 📅 MINGGU 4 — Laporan, Polish & Testing
-
-### Anggota 1 — Final Integration & Testing
-
-- [ ] **Integrasi Antar Modul**
-  - [ ] Pastikan dashboard Owner menampilkan data real dari semua modul
-  - [ ] Pastikan dashboard Kasir terintegrasi dengan transaksi
-  - [ ] Test flow lengkap: Login → Dashboard → Fitur → Logout
-- [ ] **UI Polish**
-  - [ ] Konsistensi design di semua halaman
-  - [ ] Animasi transisi antar halaman
-  - [ ] Loading skeleton / shimmer effect
-  - [ ] Empty states untuk semua list
-  - [ ] Snackbar & toast untuk feedback user
-- [ ] **Bug Fixes & Testing**
-  - [ ] Test semua flow Owner
-  - [ ] Test semua flow Kasir
-  - [ ] Test permission (kasir tidak bisa akses fitur owner)
-  - [ ] Fix bugs yang ditemukan
-
-### Anggota 2 — Polish Inventory & Testing
-
-- [ ] **Polish Manajemen Barang**
-  - [ ] Optimasi pencarian barang (debounce search)
-  - [ ] Gambar barang (opsional, foto dari kamera)
-  - [ ] Batch update stok
-  - [ ] Konfirmasi & validasi di semua form
-- [ ] **Polish Reminder**
-  - [ ] Pastikan notifikasi muncul tepat waktu
-  - [ ] Handle edge cases (barang tanpa tanggal exp, stok 0)
-  - [ ] Test notification di berbagai kondisi
-- [ ] **Testing Modul Inventory**
-  - [ ] Test CRUD barang lengkap
-  - [ ] Test scan barcode di berbagai produk
-  - [ ] Test reminder stok & kedaluwarsa
-  - [ ] Fix bugs yang ditemukan
-
-### Anggota 3 — Laporan & Export
-
-- [ ] **Laporan Laba Harian — LAP-01**
-  - [ ] Total penjualan, total modal, laba bersih
-  - [ ] Jumlah transaksi, rata-rata per transaksi
-  - [ ] Breakdown: tunai vs utang
-- [ ] **Laporan Penjualan Harian — LAP-02**
-  - [ ] Daftar transaksi per hari
-  - [ ] Date picker untuk pilih tanggal
-- [ ] **Laporan Mingguan — LAP-03**
-  - [ ] Grafik tren penjualan 7 hari (line chart)
-  - [ ] Grafik tren laba 7 hari (bar chart)
-  - [ ] Setup `fl_chart` package
-- [ ] **Laporan Bulanan — LAP-04**
-  - [ ] Ringkasan per bulan
-  - [ ] Perbandingan dengan bulan sebelumnya
-- [ ] **Barang Terlaris & Margin Tertinggi — LAP-05, LAP-06**
-  - [ ] Ranking top 10 barang terlaris
-  - [ ] Ranking top 10 barang margin tertinggi
-- [ ] **Export PDF — LAP-07**
-  - [ ] Generate laporan harian ke PDF
-  - [ ] Share / simpan PDF
-  - [ ] Setup `pdf` + `printing` package
-- [ ] **Testing Modul Transaksi & Laporan**
-  - [ ] Test flow transaksi lengkap (tunai & utang)
-  - [ ] Test buku utang (catat, bayar sebagian, lunas)
-  - [ ] Test laporan dengan data nyata
-  - [ ] Fix bugs yang ditemukan
+### Polish
+- [ ] Test flow transaksi (tunai & utang)
+- [ ] Test buku utang (catat, bayar, lunas)
+- [ ] Test laporan dengan data nyata
 
 ---
 
 ## 🔗 Dependencies Antar Anggota
 
-Berikut ketergantungan antar task yang perlu diperhatikan:
+> **Anggota 1 harus setup project & auth terlebih dahulu**, baru Anggota 2 & 3 bisa mulai kerja di modul masing-masing.
 
 ```
-MINGGU 1:
-  Anggota 1 (Setup + Auth) ──HARUS SELESAI DULUAN──► Anggota 2 & 3
-  │                                                    (butuh project 
-  │                                                     structure & Firebase)
-  │
-MINGGU 2:
-  Anggota 2 (Data Barang) ──────────────────────────► Anggota 3 
-  │                                                    (POS butuh data barang
-  │                                                     untuk keranjang)
-  │
-MINGGU 3:
-  Anggota 3 (Transaksi) ───────────────────────────► Anggota 3 
-  │                                                    (Utang & Laporan butuh
-  │                                                     data transaksi)
-  │
-  Anggota 2 (Reminder) ────────────────────────────► Anggota 1 
-                                                       (Dashboard butuh data
-                                                        alert untuk ditampilkan)
+Anggota 1 (Setup + Auth)  ──► Anggota 2 & 3 (butuh project structure & Firebase)
+Anggota 2 (Data Barang)   ──► Anggota 3    (POS butuh data barang untuk keranjang)
+Anggota 3 (Transaksi)     ──► Anggota 3    (Utang & Laporan butuh data transaksi)
+Anggota 2 (Reminder)      ──► Anggota 1    (Dashboard butuh data alert)
 ```
-
-### ⚠️ Koordinasi Penting
-
-| Waktu | Yang Harus Dilakukan |
-|---|---|
-| **Akhir Minggu 1** | Anggota 1 push project structure + Auth ke Git, Anggota 2 & 3 pull |
-| **Awal Minggu 2** | Semua anggota sepakat format data model (JSON structure) |
-| **Akhir Minggu 2** | Anggota 2 push modul Barang, Anggota 3 bisa integrasikan ke POS |
-| **Awal Minggu 3** | Code review bersama, merge semua branch |
-| **Akhir Minggu 3** | Semua fitur core selesai, mulai integrasi & testing |
-| **Minggu 4** | Testing bersama, bug fixing, polish UI |
 
 ---
 
-## 📋 Git Branching Strategy
+## 📋 Git Branching
 
 ```
-main
- ├── develop
- │    ├── feature/auth          ← Anggota 1
- │    ├── feature/dashboard     ← Anggota 1
- │    ├── feature/settings      ← Anggota 1
- │    ├── feature/barang        ← Anggota 2
- │    ├── feature/barcode       ← Anggota 2
- │    ├── feature/reminder      ← Anggota 2
- │    ├── feature/transaksi     ← Anggota 3
- │    ├── feature/utang         ← Anggota 3
- │    └── feature/laporan       ← Anggota 3
- │
- └── release/v1.0.0
+main ── develop ─┬─ feature/auth         ← Anggota 1
+                 ├─ feature/dashboard    ← Anggota 1
+                 ├─ feature/settings     ← Anggota 1
+                 ├─ feature/barang       ← Anggota 2
+                 ├─ feature/barcode      ← Anggota 2
+                 ├─ feature/reminder     ← Anggota 2
+                 ├─ feature/transaksi    ← Anggota 3
+                 ├─ feature/utang        ← Anggota 3
+                 └─ feature/laporan      ← Anggota 3
 ```
-
-**Aturan Git:**
-1. Setiap anggota kerja di branch masing-masing
-2. Pull request ke `develop` setelah fitur selesai
-3. Minimal 1 anggota lain review sebelum merge
-4. `main` branch hanya untuk release yang sudah stabil
 
 ---
 
 ## ✅ Checklist Sebelum Release
 
-- [ ] Semua fitur MVP berfungsi
 - [ ] Login & register berjalan normal
-- [ ] Role Owner & Kasir bekerja sesuai permission
-- [ ] CRUD barang tidak ada bug
+- [ ] Role Owner & Kasir sesuai permission
+- [ ] CRUD barang tanpa bug
 - [ ] Scan barcode berfungsi
-- [ ] Transaksi (tunai & utang) berjalan lancar
-- [ ] Buku utang tercatat dan bisa dibayar
-- [ ] Laporan laba harian menampilkan data benar
+- [ ] Transaksi tunai & utang lancar
+- [ ] Buku utang tercatat & bisa dibayar
+- [ ] Laporan laba harian data benar
 - [ ] Reminder stok & kedaluwarsa muncul
 - [ ] Tidak ada crash / error fatal
-- [ ] UI konsisten dan responsif
-- [ ] Tested di minimal 2 device Android berbeda
-- [ ] Tested di Chrome (web)
+- [ ] UI konsisten & responsif
 
 ---
 
-*Dibuat pada: 5 Juni 2026*  
-*Update terakhir: —*
+*Dibuat pada: 5 Juni 2026*
